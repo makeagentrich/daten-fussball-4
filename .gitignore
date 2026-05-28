@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+
+# Große generierte Dashboard-Daten (Deploy nutzt .gz)
+dc-united-mvp/data/app-data.json

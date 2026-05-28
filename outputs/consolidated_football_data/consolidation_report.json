@@ -1,0 +1,71 @@
+{
+  "source_files": 163,
+  "source_sheets": 238,
+  "player_expected_data_rows": 44003,
+  "player_written_rows": 44003,
+  "special_expected_data_rows": 4032,
+  "special_table_rows_written": 4032,
+  "special_cell_archive_rows_written": 160458,
+  "player_output": "/Users/aiagents/Downloads/daten fussball/outputs/consolidated_football_data/01_Gesamt_Player_Data.xlsx",
+  "special_output": "/Users/aiagents/Downloads/daten fussball/outputs/consolidated_football_data/02_Gesamt_Spezial_Arbeitsblaetter.xlsx",
+  "01_Gesamt_Player_Data.xlsx_sheets": [
+    "player_data",
+    "schema_map",
+    "source_catalog"
+  ],
+  "01_Gesamt_Player_Data.xlsx_dimensions": {
+    "player_data": {
+      "dimension": "A1:FA44004"
+    },
+    "schema_map": {
+      "dimension": "A1:E848"
+    },
+    "source_catalog": {
+      "dimension": "A1:J239"
+    }
+  },
+  "02_Gesamt_Spezial_Arbeitsblaetter.xlsx_sheets": [
+    "table_rows",
+    "cell_archive",
+    "schema_map",
+    "source_catalog"
+  ],
+  "02_Gesamt_Spezial_Arbeitsblaetter.xlsx_dimensions": {
+    "table_rows": {
+      "dimension": "A1:AAA4033"
+    },
+    "cell_archive": {
+      "dimension": "A1:L160459"
+    },
+    "schema_map": {
+      "dimension": "A1:E1576"
+    },
+    "source_catalog": {
+      "dimension": "A1:J239"
+    }
+  },
+  "checks": [
+    {
+      "name": "source_files",
+      "passed": true
+    },
+    {
+      "name": "source_sheets",
+      "passed": true
+    },
+    {
+      "name": "player_rows",
+      "passed": true
+    },
+    {
+      "name": "special_rows_nonzero",
+      "passed": true
+    },
+    {
+      "name": "archive_rows_nonzero",
+      "passed": true
+    }
+  ],
+  "player_columns": 157,
+  "special_table_columns": 703
+}

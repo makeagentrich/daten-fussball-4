@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Talent Hunter</title>
+    <link rel="icon" href="./assets/talent-hunter-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="logo-mark logo-mark--sm" role="img" aria-label="Talent Hunter">
+            <img src="./assets/talent-hunter-logo.svg" alt="" width="58" height="58" />
+          </div>
+          <div>
+            <p class="eyebrow">AI Recruitment Intelligence</p>
+            <h1>Talent Hunter</h1>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="Dashboard sections">
+          <a href="#diagnosis">Demo Client</a>
+          <a href="#twins">Player Twins</a>
+          <a href="#search">Lower-League Search</a>
+          <a href="#scores">Score Control</a>
+          <a href="#candidates">Candidates</a>
+          <a href="#report">TD Brief</a>
+        </nav>
+        <div class="source-status">
+          <span class="status-dot"></span>
+          <span id="dataStatus">Loading consolidated data</span>
+        </div>
+      </aside>
+
+      <main>
+        <section id="diagnosis" class="top-grid">
+          <div class="headline-panel">
+            <div class="product-lockup">
+              <div class="logo-mark logo-mark--lg" role="img" aria-label="Talent Hunter">
+                <img src="./assets/talent-hunter-logo.svg" alt="" width="82" height="82" />
+              </div>
+              <div>
+                <p class="eyebrow">Demo client: DC United</p>
+                <h2>Talent Hunter</h2>
+              </div>
+            </div>
+            <p class="product-claim">AI-powered recruitment intelligence for role search, player twins and lower-league discovery.</p>
+            <p id="clubHeadline" class="headline-copy"></p>
+          </div>
+          <div id="twins" class="pitch-panel" aria-label="DC United player twin selection">
+            <div class="section-header compact-header">
+              <div>
+                <p class="eyebrow">Player Twin Search</p>
+                <h2>Pick a DC reference</h2>
+              </div>
+              <span class="pill" id="selectedDcPill">No player selected</span>
+            </div>
+            <div class="pitch dc-player-pitch" id="dcPlayerPitch">
+              <div class="pitch-line halfway"></div>
+              <div class="pitch-box left"></div>
+              <div class="pitch-box right"></div>
+            </div>
+            <div id="selectedDcCard" class="selected-dc-card"></div>
+          </div>
+        </section>
+
+        <section class="section-panel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Current Situation</p>
+              <h2>DC United diagnosis</h2>
+            </div>
+            <span class="pill">Direct profile, control gap</span>
+          </div>
+          <div id="diagnosisGrid" class="diagnosis-grid"></div>
+        </section>
+
+        <section id="search" class="section-panel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Candidate Engine</p>
+              <h2>Search all consolidated leagues</h2>
+            </div>
+            <span class="pill" id="resultCount">0 candidates</span>
+          </div>
+
+          <div class="control-grid">
+            <label>
+              Search mode
+              <select id="modeSelect">
+                <option value="role">Role Search</option>
+                <option value="twin">Player Twin Search</option>
+              </select>
+            </label>
+            <label>
+              Role profile
+              <select id="roleSelect"></select>
+            </label>
+            <label>
+              League / source
+              <select id="leagueSelect"></select>
+            </label>
+            <label>
+              League level
+              <select id="levelSelect">
+                <option value="all">All levels</option>
+              </select>
+            </label>
+            <label>
+              Search player or club
+              <input id="searchInput" type="search" placeholder="A. Ahmad, Denmark, Trento..." />
+            </label>
+            <label>
+              Minimum minutes
+              <input id="minMinutes" type="number" value="450" min="0" step="50" />
+            </label>
+            <label>
+              Maximum age
+              <input id="maxAge" type="number" value="31" min="16" step="1" />
+            </label>
+            <label>
+              Max market value
+              <input id="maxMarket" type="number" value="6000000" min="0" step="250000" />
+            </label>
+            <label class="toggle-line">
+              <input id="lowerOnly" type="checkbox" checked />
+              Lower leagues only
+            </label>
+          </div>
+        </section>
+
+        <section id="scores" class="score-layout">
+          <div class="section-panel">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Score Model</p>
+                <h2>Adjust overall score</h2>
+              </div>
+              <span class="pill">Role fit + translation</span>
+            </div>
+            <div class="slider-list">
+              <label>
+                <span>Data Fit weight</span>
+                <input id="roleWeight" type="range" min="35" max="85" value="65" />
+                <b id="roleWeightValue">65%</b>
+              </label>
+              <label>
+                <span>League Translation</span>
+                <input id="leagueWeight" type="range" min="15" max="65" value="42" />
+                <b id="leagueWeightValue">42%</b>
+              </label>
+              <label>
+                <span>Market Realism</span>
+                <input id="marketWeight" type="range" min="5" max="35" value="12" />
+                <b id="marketWeightValue">12%</b>
+              </label>
+            </div>
+            <div class="mode-row">
+              <label class="toggle-pill">
+                <input id="hiddenGemMode" type="checkbox" />
+                Hidden Gem Mode
+              </label>
+              <label class="toggle-pill">
+                <input id="safeMode" type="checkbox" />
+                Safe MLS Ready Mode
+              </label>
+            </div>
+          </div>
+
+          <div class="section-panel">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Backend Parameters</p>
+                <h2>League factors</h2>
+              </div>
+              <button id="resetMultipliers" class="secondary-button">Reset</button>
+            </div>
+            <div id="leagueEditor" class="league-editor"></div>
+          </div>
+        </section>
+
+        <section class="section-panel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">League Matrix</p>
+              <h2>Where the role is available</h2>
+            </div>
+            <span class="pill">Precomputed across all sources</span>
+          </div>
+          <div id="leagueMatrix" class="league-matrix"></div>
+        </section>
+
+        <section id="candidates" class="candidate-layout">
+          <div class="section-panel table-panel">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Candidate Results</p>
+                <h2>Ranked by adjustable DC fit</h2>
+              </div>
+              <button id="exportCsv" class="secondary-button">Export CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Player</th>
+                    <th>Club</th>
+                    <th>League</th>
+                    <th>Level</th>
+                    <th>Age</th>
+                    <th>Minutes</th>
+                    <th id="fitHeader">Role Fit</th>
+                    <th id="upgradeHeader">Upgrade</th>
+                    <th>Translation</th>
+                    <th>Overall</th>
+                    <th>Risk</th>
+                  </tr>
+                </thead>
+                <tbody id="candidateRows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="section-panel detail-panel">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Player Detail</p>
+                <h2 id="detailName">Select a candidate</h2>
+              </div>
+              <span id="detailScore" class="score-badge">0</span>
+            </div>
+            <div id="detailMeta" class="detail-meta"></div>
+            <div class="tab-row">
+              <button class="detail-tab active" data-tab="summary">Summary</button>
+              <button class="detail-tab" data-tab="twin">Twin Comparison</button>
+              <button class="detail-tab" data-tab="metrics">All Metrics</button>
+              <button class="detail-tab" data-tab="source">Source</button>
+            </div>
+            <div id="detailTabContent" class="detail-tab-content"></div>
+            <canvas id="metricRadar" width="420" height="280"></canvas>
+            <div id="metricList" class="metric-list"></div>
+          </aside>
+        </section>
+
+        <section id="report" class="section-panel report-panel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Talent Hunter Report</p>
+              <h2>Generate a meeting-ready explanation</h2>
+            </div>
+            <div class="button-row">
+              <button id="generateBrief">Generate TD Brief</button>
+              <button id="printBrief" class="secondary-button">Print / PDF</button>
+            </div>
+          </div>
+          <article id="briefOutput" class="brief-output"></article>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>

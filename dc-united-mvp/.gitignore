@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+
+# Generated locally; deploy uses the compressed bundle in Git.
+data/app-data.json
