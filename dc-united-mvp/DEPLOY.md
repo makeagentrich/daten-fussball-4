@@ -1,60 +1,64 @@
-# Deploy: GitHub + Netlify
+# Codex Scouting Platform — Deploy (Netlify)
 
-## 1. Repository auf GitHub
+## Datenmodell (Static, kein Backend)
 
-Im Ordner `dc-united-mvp`:
+| Datei | Inhalt | Größe (ca.) |
+|-------|--------|-------------|
+| `data/app-meta.json.gz` | Benchmarks, Rankings, Client, Rollen | ~200 KB |
+| `data/players-index.json.gz` | Alle eligible Spieler (Suche/Filter) | ~1 MB |
+| `data/shard-manifest.json.gz` | Shard-Index | ~4 KB |
+| `data/shards/*.json.gz` | Volle Profile pro Land/Liga | ~2.5 MB gesamt |
+| `data/app-data.json.gz` | Legacy-Hinweis (`useShards: true`) | ~4 KB |
 
-```bash
-cd "/Users/aiagents/Downloads/daten fussball/dc-united-mvp"
-git init
-git add .
-git commit -m "Talent Hunter dashboard for Netlify"
-```
+## Pipeline (lokal, vor Deploy)
 
-Auf [github.com/new](https://github.com/new) ein **leeres** Repository anlegen (z. B. `talent-hunter`), ohne README.
-
-Dann verbinden und pushen:
-
-```bash
-git branch -M main
-git remote add origin https://github.com/DEIN_USER/talent-hunter.git
-git push -u origin main
-```
-
-`DEIN_USER` durch deinen GitHub-Benutzernamen ersetzen.
-
-## 2. Netlify
-
-1. [app.netlify.com](https://app.netlify.com) → **Add new site** → **Import an existing project**
-2. **GitHub** verbinden und das Repository wählen
-3. Build-Einstellungen (Netlify liest auch `netlify.toml`):
-
-| Feld | Wert |
-|------|------|
-| Branch | `main` |
-| Build command | *(leer lassen)* |
-| Publish directory | `.` |
-
-4. **Deploy site**
-
-Die App lädt `data/app-data.json.gz` (~10 MB). Die unkomprimierte `app-data.json` liegt nur lokal und ist in `.gitignore`.
-
-## 3. Daten neu erzeugen (optional)
-
-Lokal aus den Excel-Dateien im übergeordneten Projekt:
+Vom Repo-Root (`daten fussball/`):
 
 ```bash
-cd "/Users/aiagents/Downloads/daten fussball"
-python3 dc-united-mvp/scripts/build_candidate_data.py
+pip install -r requirements.txt
+python3 -m engine.pipeline --client dc_united
 ```
 
-Danach `app-data.json.gz` committen und pushen; Netlify baut automatisch neu.
-
-## Lokale Vorschau
+Optional mit Excel-Konsolidierung:
 
 ```bash
-cd "/Users/aiagents/Downloads/daten fussball/dc-united-mvp"
-python3 -m http.server 4178
+python3 -m engine.pipeline --client dc_united --consolidate
 ```
 
-Öffnen: http://127.0.0.1:4178/
+Output landet in `dc-united-mvp/data/`.
+
+## Lokal testen
+
+```bash
+cd dc-united-mvp
+./scripts/serve.sh
+# oder: python3 -m http.server 4178
+```
+
+Öffnen: `http://localhost:4178` — **ES-Module** brauchen einen HTTP-Server (kein `file://`).
+
+Lade-Reihenfolge: Meta → Index (~1 s) → UI interaktiv; Shards on-demand beim Profil.
+
+## Netlify
+
+- **Publish directory:** `dc-united-mvp` (Repo-Root = dieser Ordner bei `talent-hunter`)
+- `netlify.toml` setzt Cache-Header für `.gz` und Shards
+- Nach Pipeline: `git add data/` und push → Netlify baut neu
+
+```bash
+cd dc-united-mvp
+git add data/ app.js index.html styles.css js/ netlify.toml DEPLOY.md
+git commit -m "Codex Scouting: shards, index, full UI"
+git push origin main
+```
+
+Bei „Data load failed“: Browser-Cache leeren oder Netlify **Clear cache and deploy**.
+
+## Module (UI)
+
+- `js/data-loader.js` — `loadMeta`, `loadIndex`, `loadShard`
+- `js/scoring.js` — Overall-Gewichte
+- `js/checklist.js` — Validation §9
+- `js/decision.js` — Decision Board §10
+- `js/alternatives.js` — ähnliche Spieler
+- `js/reports.js` — DE/NL/EN HTML-Export

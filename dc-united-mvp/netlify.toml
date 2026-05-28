@@ -2,6 +2,18 @@
   publish = "."
 
 [[headers]]
+  for = "/data/*.gz"
+  [headers.values]
+    Content-Type = "application/gzip"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/data/shards/*"
+  [headers.values]
+    Content-Type = "application/gzip"
+    Cache-Control = "public, max-age=86400, immutable"
+
+[[headers]]
   for = "/data/*"
   [headers.values]
     Cache-Control = "public, max-age=3600"

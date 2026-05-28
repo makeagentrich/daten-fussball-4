@@ -1,263 +1,304 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Talent Hunter</title>
+    <title>Codex Scouting Platform</title>
     <link rel="icon" href="./assets/talent-hunter-logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;850&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar">
         <div class="brand-block">
-          <div class="logo-mark logo-mark--sm" role="img" aria-label="Talent Hunter">
+          <div class="logo-mark logo-mark--sm" role="img" aria-label="Codex Scouting">
             <img src="./assets/talent-hunter-logo.svg" alt="" width="58" height="58" />
           </div>
           <div>
-            <p class="eyebrow">AI Recruitment Intelligence</p>
-            <h1>Talent Hunter</h1>
+            <p class="eyebrow">Recruitment Intelligence</p>
+            <h1>Codex Scouting</h1>
           </div>
         </div>
-        <nav class="nav-list" aria-label="Dashboard sections">
-          <a href="#diagnosis">Demo Client</a>
-          <a href="#twins">Player Twins</a>
-          <a href="#search">Lower-League Search</a>
-          <a href="#scores">Score Control</a>
-          <a href="#candidates">Candidates</a>
-          <a href="#report">TD Brief</a>
+        <nav class="nav-list" aria-label="Platform sections">
+          <a href="#diagnosis">Data Trigger</a>
+          <a href="#club-role">Club &amp; Role</a>
+          <a href="#benchmarks">Benchmark Explorer</a>
+          <a href="#search">Player Search</a>
+          <a href="#rankings">Shortlists</a>
+          <a href="#player">Player Profile</a>
+          <a href="#validation">Scouting Validation</a>
+          <a href="#decisions">Decision Board</a>
+          <a href="#reports">Reports</a>
         </nav>
         <div class="source-status">
           <span class="status-dot"></span>
-          <span id="dataStatus">Loading consolidated data</span>
+          <span id="dataStatus">Loading data</span>
         </div>
       </aside>
 
       <main>
-        <section id="diagnosis" class="top-grid">
-          <div class="headline-panel">
-            <div class="product-lockup">
-              <div class="logo-mark logo-mark--lg" role="img" aria-label="Talent Hunter">
-                <img src="./assets/talent-hunter-logo.svg" alt="" width="82" height="82" />
-              </div>
-              <div>
-                <p class="eyebrow">Demo client: DC United</p>
-                <h2>Talent Hunter</h2>
-              </div>
+        <section id="diagnosis" class="section-panel trigger-panel">
+          <div class="product-lockup">
+            <div class="logo-mark logo-mark--lg" role="img" aria-label="Codex Scouting">
+              <img src="./assets/talent-hunter-logo.svg" alt="" width="82" height="82" />
             </div>
-            <p class="product-claim">AI-powered recruitment intelligence for role search, player twins and lower-league discovery.</p>
-            <p id="clubHeadline" class="headline-copy"></p>
+            <div>
+              <p class="eyebrow" id="clientEyebrow">Demo client</p>
+              <h2>Codex Scouting Platform</h2>
+            </div>
           </div>
-          <div id="twins" class="pitch-panel" aria-label="DC United player twin selection">
-            <div class="section-header compact-header">
-              <div>
-                <p class="eyebrow">Player Twin Search</p>
-                <h2>Pick a DC reference</h2>
-              </div>
-              <span class="pill" id="selectedDcPill">No player selected</span>
-            </div>
-            <div class="pitch dc-player-pitch" id="dcPlayerPitch">
-              <div class="pitch-line halfway"></div>
-              <div class="pitch-box left"></div>
-              <div class="pitch-box right"></div>
-            </div>
-            <div id="selectedDcCard" class="selected-dc-card"></div>
+          <p class="product-claim">
+            Alle eligible Spieler durchsuchbar — Benchmarks, 5-Score-Modell, JTA-Club-Fit und Machbarkeit als datenbasierter Trigger.
+          </p>
+          <div class="trigger-banner" id="disclaimerBanner"></div>
+          <div id="summaryGrid" class="diagnosis-grid"></div>
+          <div class="validation-list">
+            <p class="eyebrow">Pflicht nach dem Data Trigger</p>
+            <ul id="validationSteps"></ul>
           </div>
         </section>
 
-        <section class="section-panel">
+        <section id="club-role" class="section-panel">
           <div class="section-header">
             <div>
-              <p class="eyebrow">Current Situation</p>
-              <h2>DC United diagnosis</h2>
+              <p class="eyebrow">Club &amp; Role Builder</p>
+              <h2>DC United Demo — Spielweise &amp; Rolle</h2>
             </div>
-            <span class="pill">Direct profile, control gap</span>
           </div>
-          <div id="diagnosisGrid" class="diagnosis-grid"></div>
+          <div class="two-col">
+            <div id="clubProfileBody" class="sub-panel"></div>
+            <div class="sub-panel">
+              <label>
+                Aktive Rolle
+                <select id="roleSelect"></select>
+              </label>
+              <div id="roleMetricsBody"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="benchmarks" class="section-panel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Benchmark Explorer</p>
+              <h2>Median / P75 / P90</h2>
+            </div>
+          </div>
+          <div class="control-grid compact-controls">
+            <label>Country <select id="benchCountry"></select></label>
+            <label>League <select id="benchLeague"></select></label>
+            <label>
+              Position
+              <select id="benchPosition">
+                <option value="CB">CB</option>
+                <option value="FB_WB">FB / WB</option>
+                <option value="DM">DM</option>
+                <option value="CM">CM</option>
+                <option value="AM">AM</option>
+                <option value="W">W</option>
+                <option value="CF">CF</option>
+                <option value="GK">GK</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Median</th>
+                  <th>P75</th>
+                  <th>P90</th>
+                  <th>N</th>
+                </tr>
+              </thead>
+              <tbody id="benchmarkRows"></tbody>
+            </table>
+          </div>
         </section>
 
         <section id="search" class="section-panel">
           <div class="section-header">
             <div>
-              <p class="eyebrow">Candidate Engine</p>
-              <h2>Search all consolidated leagues</h2>
+              <p class="eyebrow">Player Search &amp; Ranking</p>
+              <h2>Alle Spieler (Index)</h2>
             </div>
-            <span class="pill" id="resultCount">0 candidates</span>
+            <span class="pill" id="searchResultCount">0</span>
           </div>
-
-          <div class="control-grid">
+          <div class="control-grid compact-controls">
+            <label>Search <input id="searchQuery" type="search" placeholder="Name oder Verein" /></label>
+            <label>Country <select id="searchCountry"></select></label>
+            <label>League <select id="searchLeague"></select></label>
+            <label>Position <select id="searchPosition"></select></label>
+            <label>Max age <input id="searchMaxAge" type="number" min="15" max="45" placeholder="28" /></label>
+            <label>Min minutes <input id="searchMinMinutes" type="number" placeholder="450" /></label>
+            <label>Max market <input id="searchMaxMarket" type="number" placeholder="6000000" /></label>
+            <label>Min JTA <input id="searchMinJta" type="number" step="0.1" /></label>
             <label>
-              Search mode
-              <select id="modeSelect">
-                <option value="role">Role Search</option>
-                <option value="twin">Player Twin Search</option>
+              Feasibility
+              <select id="searchFeasibility">
+                <option value="">Alle</option>
+                <option value="green">green</option>
+                <option value="amber">amber</option>
+                <option value="red">red</option>
               </select>
             </label>
             <label>
-              Role profile
-              <select id="roleSelect"></select>
-            </label>
-            <label>
-              League / source
-              <select id="leagueSelect"></select>
-            </label>
-            <label>
-              League level
-              <select id="levelSelect">
-                <option value="all">All levels</option>
+              Sort
+              <select id="searchSort">
+                <option value="overallFitScore">Overall Fit</option>
+                <option value="roleFitScore">Role Fit</option>
+                <option value="jtaClubFitScore">JTA Fit</option>
+                <option value="feasibilityScore">Feasibility</option>
+                <option value="marketValue">Market Value</option>
               </select>
             </label>
-            <label>
-              Search player or club
-              <input id="searchInput" type="search" placeholder="A. Ahmad, Denmark, Trento..." />
-            </label>
-            <label>
-              Minimum minutes
-              <input id="minMinutes" type="number" value="450" min="0" step="50" />
-            </label>
-            <label>
-              Maximum age
-              <input id="maxAge" type="number" value="31" min="16" step="1" />
-            </label>
-            <label>
-              Max market value
-              <input id="maxMarket" type="number" value="6000000" min="0" step="250000" />
-            </label>
-            <label class="toggle-line">
-              <input id="lowerOnly" type="checkbox" checked />
-              Lower leagues only
-            </label>
+          </div>
+          <div class="button-row">
+            <button type="button" id="searchPrev" class="secondary-button">Zurück</button>
+            <button type="button" id="searchNext" class="secondary-button">Weiter</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>Team</th>
+                  <th>League</th>
+                  <th>Pos</th>
+                  <th>Age</th>
+                  <th>Overall</th>
+                  <th>Role</th>
+                  <th>Feas.</th>
+                </tr>
+              </thead>
+              <tbody id="searchRows"></tbody>
+            </table>
           </div>
         </section>
 
-        <section id="scores" class="score-layout">
-          <div class="section-panel">
-            <div class="section-header">
-              <div>
-                <p class="eyebrow">Score Model</p>
-                <h2>Adjust overall score</h2>
-              </div>
-              <span class="pill">Role fit + translation</span>
-            </div>
-            <div class="slider-list">
-              <label>
-                <span>Data Fit weight</span>
-                <input id="roleWeight" type="range" min="35" max="85" value="65" />
-                <b id="roleWeightValue">65%</b>
-              </label>
-              <label>
-                <span>League Translation</span>
-                <input id="leagueWeight" type="range" min="15" max="65" value="42" />
-                <b id="leagueWeightValue">42%</b>
-              </label>
-              <label>
-                <span>Market Realism</span>
-                <input id="marketWeight" type="range" min="5" max="35" value="12" />
-                <b id="marketWeightValue">12%</b>
-              </label>
-            </div>
-            <div class="mode-row">
-              <label class="toggle-pill">
-                <input id="hiddenGemMode" type="checkbox" />
-                Hidden Gem Mode
-              </label>
-              <label class="toggle-pill">
-                <input id="safeMode" type="checkbox" />
-                Safe MLS Ready Mode
-              </label>
-            </div>
-          </div>
-
-          <div class="section-panel">
-            <div class="section-header">
-              <div>
-                <p class="eyebrow">Backend Parameters</p>
-                <h2>League factors</h2>
-              </div>
-              <button id="resetMultipliers" class="secondary-button">Reset</button>
-            </div>
-            <div id="leagueEditor" class="league-editor"></div>
-          </div>
-        </section>
-
-        <section class="section-panel">
+        <section id="rankings" class="section-panel">
           <div class="section-header">
             <div>
-              <p class="eyebrow">League Matrix</p>
-              <h2>Where the role is available</h2>
+              <p class="eyebrow">Shortlists</p>
+              <h2 id="shortlistTitle">Shortlist</h2>
             </div>
-            <span class="pill">Precomputed across all sources</span>
+            <span class="pill" id="shortlistCount">0</span>
           </div>
-          <div id="leagueMatrix" class="league-matrix"></div>
+          <div class="control-grid compact-controls">
+            <label>Shortlist <select id="shortlistSelect"></select></label>
+            <label>Search <input id="rankingSearch" type="search" placeholder="Player or club" /></label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <th>Team</th>
+                  <th>League</th>
+                  <th>Age</th>
+                  <th>Min</th>
+                  <th>JTA Club</th>
+                  <th>JTA</th>
+                  <th>Overall</th>
+                  <th>Feas.</th>
+                </tr>
+              </thead>
+              <tbody id="rankingRows"></tbody>
+            </table>
+          </div>
         </section>
 
-        <section id="candidates" class="candidate-layout">
-          <div class="section-panel table-panel">
+        <section id="player" class="candidate-layout">
+          <div class="section-panel detail-panel full-detail">
             <div class="section-header">
               <div>
-                <p class="eyebrow">Candidate Results</p>
-                <h2>Ranked by adjustable DC fit</h2>
+                <p class="eyebrow">Player Profile</p>
+                <h2 id="detailName">Spieler wählen</h2>
               </div>
-              <button id="exportCsv" class="secondary-button">Export CSV</button>
+              <span id="detailJta" class="score-badge">—</span>
             </div>
+            <div id="detailMeta" class="detail-meta"></div>
+            <div class="score-grid" id="scoreGrid"></div>
+            <div class="tab-row">
+              <button type="button" class="detail-tab active" data-tab="metrics">Key Metrics</button>
+              <button type="button" class="detail-tab" data-tab="role">Role Fit</button>
+              <button type="button" class="detail-tab" data-tab="jta">JTA Fit</button>
+              <button type="button" class="detail-tab" data-tab="risks">Risks</button>
+            </div>
+            <div id="detailTabContent" class="detail-tab-content"></div>
+            <div class="sub-panel">
+              <p class="eyebrow">Alternativen (3–5)</p>
+              <div id="alternativesList"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="validation" class="section-panel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Scouting Validation §9</p>
+              <h2>Live-Checklist</h2>
+            </div>
+            <span id="validationStatus" class="pill">Offen</span>
+          </div>
+          <p class="muted-copy">Technik, Physis, Taktik, Mentalität, Niveau — Status: confirmed / doubt / rejected</p>
+          <div id="validationLevels" class="validation-grid"></div>
+        </section>
+
+        <section id="decisions" class="section-panel">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Decision Board §10</p>
+              <h2>Go / Monitor / No Go</h2>
+            </div>
+            <span id="decisionAggregate" class="pill">Offen</span>
+          </div>
+          <div id="decisionRoles" class="decision-grid"></div>
+          <div class="sub-panel">
+            <p class="eyebrow">Shortlist-Übersicht</p>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
+                    <th>#</th>
                     <th>Player</th>
-                    <th>Club</th>
-                    <th>League</th>
-                    <th>Level</th>
-                    <th>Age</th>
-                    <th>Minutes</th>
-                    <th id="fitHeader">Role Fit</th>
-                    <th id="upgradeHeader">Upgrade</th>
-                    <th>Translation</th>
-                    <th>Overall</th>
-                    <th>Risk</th>
+                    <th>Decision</th>
+                    <th>Validation</th>
                   </tr>
                 </thead>
-                <tbody id="candidateRows"></tbody>
+                <tbody id="decisionBoardRows"></tbody>
               </table>
             </div>
+            <div class="button-row">
+              <button type="button" id="exportDecisionAudit" class="secondary-button">Audit JSON exportieren</button>
+            </div>
           </div>
-
-          <aside class="section-panel detail-panel">
-            <div class="section-header">
-              <div>
-                <p class="eyebrow">Player Detail</p>
-                <h2 id="detailName">Select a candidate</h2>
-              </div>
-              <span id="detailScore" class="score-badge">0</span>
-            </div>
-            <div id="detailMeta" class="detail-meta"></div>
-            <div class="tab-row">
-              <button class="detail-tab active" data-tab="summary">Summary</button>
-              <button class="detail-tab" data-tab="twin">Twin Comparison</button>
-              <button class="detail-tab" data-tab="metrics">All Metrics</button>
-              <button class="detail-tab" data-tab="source">Source</button>
-            </div>
-            <div id="detailTabContent" class="detail-tab-content"></div>
-            <canvas id="metricRadar" width="420" height="280"></canvas>
-            <div id="metricList" class="metric-list"></div>
-          </aside>
         </section>
 
-        <section id="report" class="section-panel report-panel">
+        <section id="reports" class="section-panel">
           <div class="section-header">
             <div>
-              <p class="eyebrow">Talent Hunter Report</p>
-              <h2>Generate a meeting-ready explanation</h2>
-            </div>
-            <div class="button-row">
-              <button id="generateBrief">Generate TD Brief</button>
-              <button id="printBrief" class="secondary-button">Print / PDF</button>
+              <p class="eyebrow">Report Generator</p>
+              <h2>Spielerreport exportieren</h2>
             </div>
           </div>
-          <article id="briefOutput" class="brief-output"></article>
+          <p class="muted-copy">HTML-Report (druckbar als PDF) für den gewählten Spieler inkl. Scores, Alternativen, Validation &amp; Decision.</p>
+          <div class="button-row">
+            <button type="button" id="reportDE">Report DE</button>
+            <button type="button" id="reportNL">Report NL</button>
+            <button type="button" id="reportEN">Report EN</button>
+          </div>
         </section>
       </main>
     </div>
-    <script src="./app.js"></script>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>

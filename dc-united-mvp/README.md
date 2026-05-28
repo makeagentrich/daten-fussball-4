@@ -1,42 +1,51 @@
 # Talent Hunter
 
-Recruitment intelligence dashboard (demo client: DC United).
+Generisches Scouting-Dashboard nach der Entwickler-Spezifikation (Benchmarks, Top5-Vergleich, JTA-Club-Fit, Rankings). **DC United** ist die Demo-Client-Konfiguration.
 
-## Run locally
-
-```bash
-cd "/Users/aiagents/Downloads/daten fussball/dc-united-mvp"
-python3 -m http.server 4178
-```
-
-Open: http://127.0.0.1:4178/
-
-## Deploy (GitHub + Netlify)
-
-See [DEPLOY.md](./DEPLOY.md).
-
-## Rebuild data
+## Pipeline
 
 ```bash
 cd "/Users/aiagents/Downloads/daten fussball"
-python3 dc-united-mvp/scripts/build_candidate_data.py
+pip3 install -r requirements.txt
+python3 -m engine.pipeline --client dc_united
 ```
 
-The app loads `data/app-data.json.gz` in production; the build script also writes the full `app-data.json` locally (gitignored).
+Optional: Excel-Konsolidierung neu ausführen:
 
-The generated index keeps:
+```bash
+python3 -m engine.pipeline --client dc_united --consolidate
+```
 
-- `157` original source fields per loaded candidate in `rawProfile`, aligned to `dataColumns`.
-- all available numeric metrics in `allMetrics`.
-- `26` DC United reference players for player-twin search.
-- precomputed lower-league twins for each DC reference player.
+UI-Daten:
 
-## Scoring
+```bash
+python3 dc-united-mvp/scripts/build_app_data.py
+```
 
-- `Role Fit Score`: pure metric fit for the selected role.
-- `Similarity Score`: twin-mode distance to the selected DC United reference player.
-- `Upgrade Score`: where the candidate outperforms the DC reference profile.
-- `Translation / Market Score`: league level, minutes reliability, age, market value, contract and sample risk.
-- `Overall Talent Hunter Fit Score`: adjustable mix of role fit/twin fit and translation score.
+## Lokal starten
 
-Lower league penalties affect `Translation / Market Score`, not the pure metric fit.
+```bash
+cd dc-united-mvp
+python3 -m http.server 4178
+```
+
+http://127.0.0.1:4178/
+
+## Outputs
+
+| Pfad | Inhalt |
+|------|--------|
+| `outputs/engine/scored_players.json` | Bewertete Spieler |
+| `outputs/engine/benchmarks.json` | Liga/Position Median P75 P90 |
+| `outputs/benchmarks/*.xlsx` | Country Position Median Workbooks |
+| `outputs/rankings/*.xlsx` | Shortlist-Exporte |
+| `data/league_ratings/league_ratings.json` | Liga-Stärke-Matrix |
+| `dc-united-mvp/data/app-data.json.gz` | UI-Payload für Netlify |
+
+## Architektur
+
+- `engine/` — Python-Kern (Import-Metadaten, Benchmarks, Scoring, JTA, Rankings)
+- `data/clients/dc_united.yaml` — Demo-Client
+- `tools/consolidate_football_excels.py` — Wyscout-Excel → Master-Datei
+
+Das System liefert **Data Triggers**, keine Transferentscheidungen. Validierung über Video, Live-Scouting und Checklist in der UI.
